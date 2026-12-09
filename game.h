@@ -1,0 +1,31 @@
+#ifndef GAME_H_
+#define GAME_H_
+
+#include <stdlib.h>
+#include <stdbool.h>
+
+#define MAX_ROWS 256
+#define MAX_COLS 512
+
+typedef struct {
+  int rows, cols;
+  bool* cells;
+  bool* next;
+  u_int32_t num_cells_alive;
+} Grid;
+
+Grid* init_grid(int rows, int cols);
+void destroy_grid(Grid* grid);
+
+typedef struct {
+  Grid* grid;
+  u_int32_t generation;
+  bool is_paused;
+  bool is_running;
+} Game;
+
+Game* init_game(int rows, int cols);
+void destroy_game(Game* game);
+void update(Game* game);
+
+#endif // GAME_H_
