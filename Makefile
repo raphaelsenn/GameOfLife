@@ -18,7 +18,7 @@ build/%.o: src/%.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) -c $< -o $@
 
-build/test_runner: test/*.cpp build/game.o build/grid.o
+build/test_runner: tests/*.cpp build/game.o build/grid.o
 	$(CXX) -I$(GTEST)/include -Isrc $^ -L$(GTEST)/lib -lgtest -o $@
 
 run: build/main
