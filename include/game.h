@@ -8,8 +8,8 @@
 #define MAX_COLS 512
 #define MICROSEC_TO_SEC 1000000.0f
 
-#define MAX(a, b) (a < b) ? b : a
-#define MIN(a, b) (a < b) ? a : b
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 typedef enum {
   CMD_NONE = 0,

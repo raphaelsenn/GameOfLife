@@ -36,9 +36,9 @@ void terminal_draw_pixel(int row, int col, int color) {
   attroff(COLOR_PAIR(color)); 
 }
 
-void terminal_draw_text(int row, int col, int color,  char* text) {
+void terminal_draw_text(int row, int col, int color, const char* text) {
   attron(COLOR_PAIR(color));
-  mvprintw(row, col, text);
+  mvprintw(row, col, "%s", text);
   attroff(COLOR_PAIR(color));
 }
 

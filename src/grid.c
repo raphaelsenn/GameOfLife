@@ -3,13 +3,20 @@
 #include <assert.h>
 
 Grid* init_grid(int rows, int cols) {
-  Grid* grid = (Grid*)malloc(sizeof(Grid));
   assert((0 < rows && 0 < cols) && (rows <= MAX_ROWS && cols <= MAX_COLS));
+  Grid* grid = (Grid*)malloc(sizeof(Grid));
+  if (grid == NULL) {
+    return NULL;
+  }
   grid->rows = rows;
   grid->cols = cols;
   grid->num_cells_alive = 0;
   grid->cells = (bool*)malloc(rows * cols * sizeof(bool));
   grid->next = (bool*)malloc(rows * cols * sizeof(bool));
+  if (grid->cells == NULL || grid->next == NULL) {
+    destroy_grid(grid);
+    return NULL;
+  }
   zero_grid(grid);
   return grid;
 }
@@ -21,7 +28,7 @@ void destroy_grid(Grid* grid) {
 }
 
 void zero_grid(Grid* grid) {
-  for (size_t i = 0; i < grid->rows * grid->cols; i++) {
+  for (int i = 0; i < grid->rows * grid->cols; i++) {
     grid->cells[i] = false;
   }
   grid->num_cells_alive = 0;
@@ -29,7 +36,7 @@ void zero_grid(Grid* grid) {
 
 void random_grid(Grid* grid) {
   grid->num_cells_alive = 0;
-  for (size_t i = 0; i < grid->rows * grid->cols; i++) {
+  for (int i = 0; i < grid->rows * grid->cols; i++) {
     grid->cells[i] = RANDOM_CELL();
     grid->num_cells_alive += (int)grid->cells[i];
   } 

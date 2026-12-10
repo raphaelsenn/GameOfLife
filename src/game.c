@@ -6,7 +6,7 @@ Game* init_game(int rows, int cols) {
   game->grid = init_grid(rows, cols);
   game->generation = 0;
   game->generations_per_second = 3;
-  game->is_paused=false;
+  game->is_paused=true;
   game->is_running=true; 
   return game;
 }
@@ -19,7 +19,7 @@ void destroy_game(Game* game)  {
 void reset_game(Game* game) {
   game->generation = 0;
   game->generations_per_second = 3;
-  game->is_paused=false;
+  game->is_paused=true;
   game->is_running=true; 
 }
 
@@ -43,7 +43,9 @@ void game_apply_command(Game* game, Command cmd) {
       game->generations_per_second++; 
       break;
     case CMD_DECREASE_SPEED: 
-      game->generations_per_second = MAX(game->generations_per_second--, 0);
+      game->generations_per_second = MAX(game->generations_per_second - 1, 1);
+      break;
+    default:
       break;
   }
 }
@@ -54,7 +56,6 @@ void game_update(Game* game) {
     for (int col = 0; col < game->grid->cols; col++) {
       // Get current cell state
       bool cell_alive = get_cell(game->grid, row, col);
-      living_cells += (int)cell_alive;
 
       // Get number of living neighbours of current cell
       int num_alive = num_living_neighbours(game->grid, row, col);
@@ -82,6 +83,9 @@ void game_update(Game* game) {
       else {
         set_next_cell(game->grid, row, col, cell_alive);
       }
+
+      // Count living cells of the next generation
+      living_cells += (int)game->grid->next[col + row * game->grid->cols];
     }
   }
 
