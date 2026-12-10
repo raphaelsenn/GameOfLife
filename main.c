@@ -1,10 +1,17 @@
-#include <stdio.h>
 #include "./terminal.h"
 #include "./game.h"
 
 int main() {
-  printf("Hello C!\n"); 
   init_terminal();
-  destroy_terminal();
+  Game* game = init_game(terminal_rows(), terminal_cols());
+ 
+  while (game->is_running) {
+    if (!game->is_paused) {
+      update(game);
+    }
+    draw_game(game);
+  }
 
+  destroy_terminal();
+  destroy_game(game);
 }

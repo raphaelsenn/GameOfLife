@@ -16,6 +16,9 @@ typedef struct {
 
 Grid* init_grid(int rows, int cols);
 void destroy_grid(Grid* grid);
+bool get_cell(Grid* grid, const int row, const int col);
+u_int32_t num_living_neighbours(Grid* grid, int row, int col);
+
 
 typedef struct {
   Grid* grid;
@@ -26,6 +29,8 @@ typedef struct {
 
 Game* init_game(int rows, int cols);
 void destroy_game(Game* game);
+
+void handle_input(Game* game, int key);
 void update(Game* game);
 
 #endif // GAME_H_

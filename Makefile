@@ -1,4 +1,4 @@
-.SUFFIXS:
+.SUFFIXES:
 .PHONY:
 
 CXX = clang
