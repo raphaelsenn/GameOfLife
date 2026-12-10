@@ -7,6 +7,8 @@
 #define MAX_ROWS 256
 #define MAX_COLS 512
 
+#define BERNOULLI() (bool)(rand() % 2)
+
 typedef struct {
   int rows, cols;
   bool* cells;
@@ -16,6 +18,9 @@ typedef struct {
 
 Grid* init_grid(int rows, int cols);
 void destroy_grid(Grid* grid);
+void zero_grid(Grid* grid);
+void random_grid(Grid* grid);
+
 bool get_cell(Grid* grid, const int row, const int col);
 u_int32_t num_living_neighbours(Grid* grid, int row, int col);
 

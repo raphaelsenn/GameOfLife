@@ -9,12 +9,7 @@ Grid* init_grid(int rows, int cols) {
   grid->cells = (bool*)malloc(rows * cols * sizeof(bool));
   grid->next = (bool*)malloc(rows * cols * sizeof(bool));
   grid->num_cells_alive = 0;
-
-  for (size_t i = 0; i < rows * cols; i++) {
-    grid->cells[i] = false;
-    grid->next[i] = false;
-  } 
-
+  zero_grid(grid);
   return grid;
 }
 
@@ -22,6 +17,18 @@ void destroy_grid(Grid* grid) {
   free(grid->cells);
   free(grid->next);
   free(grid);
+}
+
+void zero_grid(Grid* grid) {
+  for (size_t i = 0; i < grid->rows * grid->cols; i++) {
+    grid->cells[i] = false;
+  } 
+}
+
+void random_grid(Grid* grid) {
+  for (size_t i = 0; i < grid->rows * grid->cols; i++) {
+    grid->cells[i] = BERNOULLI();
+  } 
 }
 
 bool get_cell(Grid* grid, const int row, const int col) {
@@ -54,7 +61,10 @@ void destroy_game(Game* game)  {
 
 void handle_input(Game* game, int key) {
   switch(key) {
-    case 'q': game->is_running=false; break;
+    case 113: game->is_running=false; break;
+    case 32: game->is_paused = !(game->is_paused); break;
+    case 114: random_grid(game->grid); break;
+    case 63: zero_grid(game->grid); break;
   }
 }
 
