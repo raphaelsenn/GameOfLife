@@ -24,6 +24,7 @@ void random_grid(Grid* grid);
 
 bool get_cell(Grid* grid, const int row, const int col);
 void set_cell(Grid* grid, const int row, const int col, bool value);
+void set_next_cell(Grid* grid, const int row, const int col, bool value);
 int num_living_neighbours(Grid* grid, int row, int col);
 
 #endif // GRID_H_

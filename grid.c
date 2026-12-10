@@ -37,7 +37,11 @@ bool get_cell(Grid* grid, const int row, const int col) {
 }
 
 void set_cell(Grid* grid, const int row, const int col, bool value) {
-    grid->cells[col + row * grid->cols] = value;
+  grid->cells[col + row * grid->cols] = value;
+}
+
+void set_next_cell(Grid* grid, const int row, const int col, bool value) {
+  grid->next[col + row * grid->cols] = value;
 }
 
 int num_living_neighbours(Grid* grid, int row, int col) {
