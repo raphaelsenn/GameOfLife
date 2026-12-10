@@ -1,37 +1,33 @@
 .SUFFIXES:
-.PHONY: clean compile main run test
+.PHONY: all run test clean
 
-SRC_DIR := ./src
-BUILD_DIR := ./build
+CC := clang
+CXX := clang++ -std=c++17
+CFLAGS := -Wall -MMD -MP
+GTEST := $(shell brew --prefix googletest)
 
-CXX17 = clang++ -std=c++17
-CC = clang
-LIBS = -lncurses
-GTEST = $(shell brew --prefix googletest)
+OBJS := $(patsubst src/%.c,build/%.o,$(wildcard src/*.c))
+LIB  := $(filter-out build/main.o,$(OBJS))
 
-compile: clean main run
+all: build/main
 
-grid.o : $(SRC_DIR)/grid.c
-	$(CC) -c $<
+build/main: $(OBJS)
+	$(CC) $^ -o $@ -lncurses
 
-game.o : $(SRC_DIR)/game.c
-	$(CC) -c $<
+build/%.o: src/%.c
+	@mkdir -p build
+	$(CC) $(CFLAGS) -c $< -o $@
 
-terminal.o : $(SRC_DIR)/terminal.c
-	$(CC) -c $<
+build/test_runner: test/*.cpp build/game.o build/grid.o
+	$(CXX) -I$(GTEST)/include -Isrc $^ -L$(GTEST)/lib -lgtest -o $@
 
-main.o : $(SRC_DIR)/main.c
-	$(CC) -c $<
+run: build/main
+	./$<
 
-main: main.o game.o terminal.o grid.o
-	$(CC) -o main main.o game.o terminal.o grid.o $(LIBS)
-
-run:
-	./main
-
-test: game.o grid.o
-	$(CXX17) -I$(GTEST)/include test/*.cpp game.o grid.o -L$(GTEST)/lib -lgtest -o test_runner
-	./test_runner
+test: build/test_runner
+	./$<
 
 clean:
-	rm -f *.o main test_runner
+	rm -rf build
+
+-include $(OBJS:.o=.d)
