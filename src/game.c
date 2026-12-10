@@ -1,12 +1,11 @@
 #include "../include/game.h"
 #include <unistd.h>
-#include <stdio.h>
 
 Game* init_game(int rows, int cols) {
   Game* game = (Game*)malloc(sizeof(Game));
   game->grid = init_grid(rows, cols);
   game->generation = 0;
-  game->generations_per_second = 1;
+  game->generations_per_second = 3;
   game->is_paused=false;
   game->is_running=true; 
   return game;
@@ -17,22 +16,46 @@ void destroy_game(Game* game)  {
   free(game);
 }
 
+void reset_game(Game* game) {
+  game->generation = 0;
+  game->generations_per_second = 3;
+  game->is_paused=false;
+  game->is_running=true; 
+}
+
 void game_apply_command(Game* game, Command cmd) {
   switch(cmd) {
-    case CMD_QUIT: game->is_running=false; break;
-    case CMD_TOGGLE_PAUSE: game->is_paused = !(game->is_paused); break;
-    case CMD_RANDOMIZE: random_grid(game->grid); break;
-    case CMD_CLEAR: zero_grid(game->grid); break;
-    case CMD_INCREASE_SPEED: game->generations_per_second++; break;
-    case CMD_DECREASE_SPEED: game->generations_per_second--; break;
+    case CMD_QUIT:
+      game->is_running=false;
+      break;
+    case CMD_TOGGLE_PAUSE:
+      game->is_paused = !(game->is_paused); 
+      break;
+    case CMD_RANDOMIZE: 
+      random_grid(game->grid);
+      reset_game(game); 
+      break;
+    case CMD_CLEAR: 
+      zero_grid(game->grid);
+      reset_game(game); 
+      break;
+    case CMD_INCREASE_SPEED: 
+      game->generations_per_second++; 
+      break;
+    case CMD_DECREASE_SPEED: 
+      game->generations_per_second = MAX(game->generations_per_second--, 0);
+      break;
   }
 }
 
 void game_update(Game* game) {
+  int living_cells = 0;
   for (int row = 0; row < game->grid->rows; row++) {
     for (int col = 0; col < game->grid->cols; col++) {
       // Get current cell state
       bool cell_alive = get_cell(game->grid, row, col);
+      living_cells += (int)cell_alive;
+
       // Get number of living neighbours of current cell
       int num_alive = num_living_neighbours(game->grid, row, col);
 
@@ -69,6 +92,7 @@ void game_update(Game* game) {
 
   // Update number of generation
   game->generation += 1;
+  game->grid->num_cells_alive = living_cells;
 
   // Wait w.r.t. generations per second
   // usleep in microseconds 

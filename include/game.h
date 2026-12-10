@@ -8,6 +8,9 @@
 #define MAX_COLS 512
 #define MICROSEC_TO_SEC 1000000.0f
 
+#define MAX(a, b) (a < b) ? b : a
+#define MIN(a, b) (a < b) ? a : b
+
 typedef enum {
   CMD_NONE = 0,
   CMD_QUIT,
@@ -29,6 +32,7 @@ typedef struct {
 
 Game* init_game(int rows, int cols);
 void destroy_game(Game* game);
+void reset_game(Game* game);
 
 void game_apply_command(Game* game, Command cmd);
 void game_update(Game* game);

@@ -23,12 +23,15 @@ void destroy_grid(Grid* grid) {
 void zero_grid(Grid* grid) {
   for (size_t i = 0; i < grid->rows * grid->cols; i++) {
     grid->cells[i] = false;
-  } 
+  }
+  grid->num_cells_alive = 0;
 }
 
 void random_grid(Grid* grid) {
+  grid->num_cells_alive = 0;
   for (size_t i = 0; i < grid->rows * grid->cols; i++) {
     grid->cells[i] = RANDOM_CELL();
+    grid->num_cells_alive += (int)grid->cells[i];
   } 
 }
 

@@ -12,6 +12,7 @@ void destroy_terminal();
 // Drawing onto the terminal.
 void terminal_draw_pixel(int row, int col, int color);
 void terminal_draw_text(int row, int col, int color, char* text);
+void terminal_draw_game_stats(Game* game);
 void terminal_draw_game(Game* game);
 
 // Reading keyboard input.

@@ -1,4 +1,6 @@
 #include "../include/terminal.h"
+#include <stdio.h>
+#include <string.h>
 #include <ncurses.h>
 
 void init_terminal() {
@@ -40,6 +42,20 @@ void terminal_draw_text(int row, int col, int color,  char* text) {
   attroff(COLOR_PAIR(color));
 }
 
+void terminal_draw_game_stats(Game* game) {
+  char generation[64];
+  char generations_per_second[64];
+  char living_cells[64];
+
+  snprintf(generation, sizeof generation, "Generation: %d", game->generation);
+  snprintf(generations_per_second, sizeof generations_per_second, "Generations per second: %d", game->generations_per_second);
+  snprintf(living_cells, sizeof living_cells, "Living cells: %d", game->grid->num_cells_alive);
+
+  terminal_draw_text(0, 0, 3, generation);
+  terminal_draw_text(1, 0, 3, generations_per_second);
+  terminal_draw_text(2, 0, 3, living_cells);
+}
+
 void terminal_draw_game(Game* game) {
   for (int row = 0; row < game->grid->rows; row++) {
     for (int col = 0; col < game->grid->cols; col++) {
@@ -51,6 +67,7 @@ void terminal_draw_game(Game* game) {
       }
     }
   }
+  terminal_draw_game_stats(game);
 }
 
 Command terminal_read_command() {
