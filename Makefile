@@ -1,25 +1,37 @@
+.DEFAULT_GOAL := all
 .SUFFIXES:
 .PHONY: all run test clean
 
 CC := clang
-CXX := clang++ -std=c++17
-CFLAGS := -Wall -MMD -MP
-GTEST := $(shell brew --prefix googletest)
+CXX := clang++
+
+CFLAGS := -Wall -Wextra
+CXXFLAGS := -std=c++17 -Wall -Wextra
+DEPFLAGS := -MMD -MP
+
+GTEST_PREFIX ?= $(shell brew --prefix googletest)
 
 OBJS := $(patsubst src/%.c,build/%.o,$(wildcard src/*.c))
-LIB  := $(filter-out build/main.o,$(OBJS))
+TEST_OBJS := $(patsubst tests/%.cpp,build/tests/%.o,$(wildcard tests/*.cpp))
+TEST_CORE_OBJS := build/game.o build/grid.o
 
 all: build/main
 
 build/main: $(OBJS)
-	$(CC) $^ -o $@ -lncurses
+	$(CC) $(LDFLAGS) -o $@ $^ -lncurses $(LDLIBS)
 
-build/%.o: src/%.c
-	@mkdir -p build
-	$(CC) $(CFLAGS) -c $< -o $@
+build/test_runner: $(TEST_OBJS) $(TEST_CORE_OBJS)
+	$(CXX) $(LDFLAGS) -L$(GTEST_PREFIX)/lib -o $@ $^ -lgtest $(LDLIBS)
 
-build/test_runner: tests/*.cpp build/game.o build/grid.o
-	$(CXX) -I$(GTEST)/include -Isrc $^ -L$(GTEST)/lib -lgtest -o $@
+build/%.o: src/%.c | build
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
+
+build/tests/%.o: tests/%.cpp | build/tests
+	$(CXX) $(CPPFLAGS) -Isrc -I$(GTEST_PREFIX)/include \
+		$(CXXFLAGS) $(DEPFLAGS) -c $< -o $@
+
+build build/tests:
+	mkdir -p $@
 
 run: build/main
 	./$<
@@ -30,4 +42,4 @@ test: build/test_runner
 clean:
 	rm -rf build
 
--include $(OBJS:.o=.d)
+-include $(OBJS:.o=.d) $(TEST_OBJS:.o=.d)
