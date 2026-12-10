@@ -1,6 +1,6 @@
 # Game Of Life
 
-<video src="assets/gameoflife.mp4" autoplay loop muted playsinline></video>
+![Game of Life demo](assets/gameoflife.gif)
 
 #### Read more here: [https://en.wikipedia.org/wiki/ConwaysGameOfLife](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life)
 
