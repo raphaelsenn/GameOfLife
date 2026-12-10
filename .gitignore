@@ -54,5 +54,9 @@ dkms.conf
 # debug information files
 *.dwo
 
-# ignore main binary
+# Ignore main binary
 main
+
+# Ignore stupid .vscode
+.vscode
+test_runner

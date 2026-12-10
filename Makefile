@@ -1,5 +1,5 @@
 .SUFFIXES:
-.PHONY: clean compile main run
+.PHONY: clean compile main run test
 
 SRC_DIR := ./src
 BUILD_DIR := ./build
@@ -7,6 +7,7 @@ BUILD_DIR := ./build
 CXX17 = clang++ -std=c++17
 CC = clang
 LIBS = -lncurses
+GTEST = $(shell brew --prefix googletest)
 
 compile: clean main run
 
@@ -28,5 +29,9 @@ main: main.o game.o terminal.o grid.o
 run:
 	./main
 
+test: game.o grid.o
+	$(CXX17) -I$(GTEST)/include test/*.cpp game.o grid.o -L$(GTEST)/lib -lgtest -o test_runner
+	./test_runner
+
 clean:
-	rm -f *.o main
+	rm -f *.o main test_runner
