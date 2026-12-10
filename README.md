@@ -14,7 +14,6 @@
 Read more here: [https://en.wikipedia.org/wiki/ConwaysGameOfLifeRules](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life#Rules)
 
 
-
 ## Dependencies
 
 - C compiler (i.e. clang, or everything that compiles C code)
@@ -38,22 +37,27 @@ brew install ncurses
 
 ## Usage
 
-### Compile and link:
-
-#### Using Makefile:
+### Using Makefile:
 
 ```bash
 make
+make run
 ```
 
-#### Without Makefile:
+### Compiling and linking by hand:
 
 ```bash
+# Compile
 clang -c ./src/game.c
 clang -c ./src/grid.c
 clang -c ./src/terminal.c
 clang -c ./src/main.c
+
+# Link
 clang -o main game.o grid.o terminal.o main.o -lncurses
+
+# Execute :D
+./main
 ```
 
 ### Commands in the Game
