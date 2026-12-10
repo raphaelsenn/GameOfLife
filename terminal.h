@@ -15,7 +15,7 @@ void draw_text(int row, int col, int color, char* text);
 void draw_game(Game* game);
 
 // Reading keyboard input.
-int read_key();
+Command read_key();
 
 // Some getters
 int terminal_rows();

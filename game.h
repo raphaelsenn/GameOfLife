@@ -1,6 +1,7 @@
 #ifndef GAME_H_
 #define GAME_H_
 
+#include "./grid.h"
 #include <stdlib.h>
 #include <stdbool.h>
 
@@ -9,25 +10,18 @@
 
 #define BERNOULLI() (bool)(rand() % 2)
 
-typedef struct {
-  int rows, cols;
-  bool* cells;
-  bool* next;
-  u_int32_t num_cells_alive;
-} Grid;
-
-Grid* init_grid(int rows, int cols);
-void destroy_grid(Grid* grid);
-void zero_grid(Grid* grid);
-void random_grid(Grid* grid);
-
-bool get_cell(Grid* grid, const int row, const int col);
-u_int32_t num_living_neighbours(Grid* grid, int row, int col);
-
+typedef enum {
+  CMD_NONE = 0,
+  CMD_QUIT,
+  CMD_TOGGLE_PAUSE,
+  CMD_RANDOMIZE,
+  CMD_CLEAR,
+  CMD_RESET,
+} Command;
 
 typedef struct {
   Grid* grid;
-  u_int32_t generation;
+  int generation;
   bool is_paused;
   bool is_running;
 } Game;
@@ -35,7 +29,7 @@ typedef struct {
 Game* init_game(int rows, int cols);
 void destroy_game(Game* game);
 
-void handle_input(Game* game, int key);
+void handle_input(Game* game, Command cmd);
 void update(Game* game);
 
 #endif // GAME_H_

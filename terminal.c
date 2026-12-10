@@ -53,9 +53,17 @@ void draw_game(Game* game) {
   }
 }
 
-int read_key() {
-  int key = getch();
-  return key;
+Command read_key() {
+  Command cmd;
+  switch (getch()) {
+    case 113: cmd = CMD_QUIT; break;
+    case 27: cmd = CMD_QUIT; break;
+    case 32: cmd = CMD_TOGGLE_PAUSE; break;
+    case 114: cmd = CMD_RANDOMIZE; break;
+    case 122: cmd = CMD_CLEAR; break;
+    default: cmd = CMD_NONE; break;
+  }
+  return cmd;
 }
 
 int terminal_rows() {

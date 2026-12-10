@@ -1,21 +1,26 @@
 .SUFFIXES:
-.PHONY:
+.PHONY: clean compile main run
 
-CXX = clang
+CXX17 = clang++ -std=c++17
+CC = clang
+LIBS = -lncurses
 
 compile: clean main run
 
+grid.o : grid.c
+	$(CC) -c grid.c
+
 game.o : game.c
-	$(CXX) -c game.c
+	$(CC) -c game.c
 
 terminal.o : terminal.c
-	$(CXX) -c terminal.c
+	$(CC) -c terminal.c
 
 main.o : main.c
-	$(CXX) -c main.c
+	$(CC) -c main.c
 
-main: main.o game.o terminal.o
-	$(CXX) -o main main.o game.o terminal.o -lncurses
+main: main.o game.o terminal.o grid.o
+	$(CC) -o main main.o game.o terminal.o grid.o $(LIBS)
 
 run:
 	./main
