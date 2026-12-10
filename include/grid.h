@@ -7,7 +7,7 @@
 #define MAX_ROWS 256
 #define MAX_COLS 512
 
-#define BERNOULLI() (bool)(rand() % 2)
+#define RANDOM_CELL() (bool)(rand() % 2)
 
 typedef struct {
   int rows, cols;

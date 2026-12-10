@@ -1,23 +1,26 @@
 .SUFFIXES:
 .PHONY: clean compile main run
 
+SRC_DIR := ./src
+BUILD_DIR := ./build
+
 CXX17 = clang++ -std=c++17
 CC = clang
 LIBS = -lncurses
 
 compile: clean main run
 
-grid.o : grid.c
-	$(CC) -c grid.c
+grid.o : $(SRC_DIR)/grid.c
+	$(CC) -c $<
 
-game.o : game.c
-	$(CC) -c game.c
+game.o : $(SRC_DIR)/game.c
+	$(CC) -c $<
 
-terminal.o : terminal.c
-	$(CC) -c terminal.c
+terminal.o : $(SRC_DIR)/terminal.c
+	$(CC) -c $<
 
-main.o : main.c
-	$(CC) -c main.c
+main.o : $(SRC_DIR)/main.c
+	$(CC) -c $<
 
 main: main.o game.o terminal.o grid.o
 	$(CC) -o main main.o game.o terminal.o grid.o $(LIBS)

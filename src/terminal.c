@@ -1,4 +1,4 @@
-#include "./terminal.h"
+#include "../include/terminal.h"
 #include <ncurses.h>
 
 void init_terminal() {

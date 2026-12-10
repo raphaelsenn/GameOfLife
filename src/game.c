@@ -1,4 +1,4 @@
-#include "./game.h"
+#include "../include/game.h"
 
 Game* init_game(int rows, int cols) {
   Game* game = (Game*)malloc(sizeof(Game));

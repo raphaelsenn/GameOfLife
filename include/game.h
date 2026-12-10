@@ -2,13 +2,10 @@
 #define GAME_H_
 
 #include "./grid.h"
-#include <stdlib.h>
 #include <stdbool.h>
 
 #define MAX_ROWS 256
 #define MAX_COLS 512
-
-#define BERNOULLI() (bool)(rand() % 2)
 
 typedef enum {
   CMD_NONE = 0,
@@ -22,6 +19,7 @@ typedef enum {
 typedef struct {
   Grid* grid;
   int generation;
+  int generations_per_second;
   bool is_paused;
   bool is_running;
 } Game;

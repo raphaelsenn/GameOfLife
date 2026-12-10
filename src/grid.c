@@ -1,4 +1,4 @@
-#include "./grid.h"
+#include "../include/grid.h"
 #include <stdbool.h>
 #include <assert.h>
 
@@ -28,7 +28,7 @@ void zero_grid(Grid* grid) {
 
 void random_grid(Grid* grid) {
   for (size_t i = 0; i < grid->rows * grid->cols; i++) {
-    grid->cells[i] = BERNOULLI();
+    grid->cells[i] = RANDOM_CELL();
   } 
 }
 
