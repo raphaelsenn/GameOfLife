@@ -1,9 +1,12 @@
 #include "../include/game.h"
+#include <unistd.h>
+#include <stdio.h>
 
 Game* init_game(int rows, int cols) {
   Game* game = (Game*)malloc(sizeof(Game));
   game->grid = init_grid(rows, cols);
   game->generation = 0;
+  game->generations_per_second = 1;
   game->is_paused=false;
   game->is_running=true; 
   return game;
@@ -20,6 +23,8 @@ void game_apply_command(Game* game, Command cmd) {
     case CMD_TOGGLE_PAUSE: game->is_paused = !(game->is_paused); break;
     case CMD_RANDOMIZE: random_grid(game->grid); break;
     case CMD_CLEAR: zero_grid(game->grid); break;
+    case CMD_INCREASE_SPEED: game->generations_per_second++; break;
+    case CMD_DECREASE_SPEED: game->generations_per_second--; break;
   }
 }
 
@@ -61,4 +66,12 @@ void game_update(Game* game) {
   bool* tmp = game->grid->cells;
   game->grid->cells = game->grid->next;
   game->grid->next = tmp;
+
+  // Update number of generation
+  game->generation += 1;
+
+  // Wait w.r.t. generations per second
+  // usleep in microseconds 
+  float sleep_time = MICROSEC_TO_SEC * (1.0 / (float)game->generations_per_second);
+  usleep(sleep_time);
 }

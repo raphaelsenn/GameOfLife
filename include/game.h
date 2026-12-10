@@ -6,6 +6,7 @@
 
 #define MAX_ROWS 256
 #define MAX_COLS 512
+#define MICROSEC_TO_SEC 1000000.0f
 
 typedef enum {
   CMD_NONE = 0,
@@ -14,6 +15,8 @@ typedef enum {
   CMD_RANDOMIZE,
   CMD_CLEAR,
   CMD_RESET,
+  CMD_INCREASE_SPEED,
+  CMD_DECREASE_SPEED,
 } Command;
 
 typedef struct {

@@ -55,13 +55,14 @@ void terminal_draw_game(Game* game) {
 
 Command terminal_read_command() {
   Command cmd;
-  // Ascii key mappings, i.e. 113 = 'q'
-  switch (getch()) {
-    case 113: cmd = CMD_QUIT; break;
-    case 27: cmd = CMD_QUIT; break;
-    case 32: cmd = CMD_TOGGLE_PAUSE; break;
-    case 114: cmd = CMD_RANDOMIZE; break;
-    case 122: cmd = CMD_CLEAR; break;
+  switch (getch()) {                            // ASCII mappings
+    case 27: cmd = CMD_QUIT; break;             // 'ESC' 
+    case 32: cmd = CMD_TOGGLE_PAUSE; break;     // 'SPACE'
+    case 99: cmd = CMD_CLEAR; break;            // 'c'
+    case 100: cmd = CMD_DECREASE_SPEED; break;  // 'd'
+    case 105: cmd = CMD_INCREASE_SPEED; break;  // 'i'
+    case 113: cmd = CMD_QUIT; break;            // 'q'
+    case 114: cmd = CMD_RANDOMIZE; break;       // 'r'
     default: cmd = CMD_NONE; break;
   }
   return cmd;
