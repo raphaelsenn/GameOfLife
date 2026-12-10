@@ -1,5 +1,4 @@
 #include "./game.h"
-#include <assert.h>
 
 Game* init_game(int rows, int cols) {
   Game* game = (Game*)malloc(sizeof(Game));
@@ -15,7 +14,7 @@ void destroy_game(Game* game)  {
   free(game);
 }
 
-void handle_input(Game* game, Command cmd) {
+void game_apply_command(Game* game, Command cmd) {
   switch(cmd) {
     case CMD_QUIT: game->is_running=false; break;
     case CMD_TOGGLE_PAUSE: game->is_paused = !(game->is_paused); break;
@@ -24,7 +23,7 @@ void handle_input(Game* game, Command cmd) {
   }
 }
 
-void update(Game* game) {
+void game_update(Game* game) {
   for (int row = 0; row < game->grid->rows; row++) {
     for (int col = 0; col < game->grid->cols; col++) {
       uint32_t living_neighbors = num_living_neighbours(game->grid, row, col);

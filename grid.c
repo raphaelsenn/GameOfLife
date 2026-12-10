@@ -41,10 +41,18 @@ void set_cell(Grid* grid, const int row, const int col, bool value) {
 }
 
 int num_living_neighbours(Grid* grid, int row, int col) {
-  int living_neighbours; 
-  for (int row_ = row - 1; row_ <= row + 1; row_++) {
-    for (int col_ = col - 1; col_ <= col + 1; col_++) {
-      living_neighbours += (int)get_cell(grid, row_, col_);
+  int living_neighbours = 0;
+  for (int r = row - 1; r <= row + 1; r++) {
+    for (int c = col - 1; c <= col + 1; c++) {
+      // Skip current cell 
+      if (r == row && c == col) {
+        continue;
+      }
+      // Skip cells outside the grid boundaries
+      if (r < 0 || r >= grid->rows || c < 0 || c >= grid->cols) {
+        continue;
+      }
+      living_neighbours += (int)get_cell(grid, r, c);
     }
   }
   return living_neighbours;

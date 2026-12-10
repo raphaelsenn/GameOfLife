@@ -28,33 +28,34 @@ void destroy_terminal() {
   endwin();
 }
 
-void draw_pixel(int row, int col, int color) {
+void terminal_draw_pixel(int row, int col, int color) {
   attron(COLOR_PAIR(color)); 
   mvprintw(row, 2 * col, "  ");
   attroff(COLOR_PAIR(color)); 
 }
 
-void draw_text(int row, int col, int color,  char* text) {
+void terminal_draw_text(int row, int col, int color,  char* text) {
   attron(COLOR_PAIR(color));
   mvprintw(row, col, text);
   attroff(COLOR_PAIR(color));
 }
 
-void draw_game(Game* game) {
+void terminal_draw_game(Game* game) {
   for (int row = 0; row < game->grid->rows; row++) {
     for (int col = 0; col < game->grid->cols; col++) {
       bool cell_alive = get_cell(game->grid, row, col);
       if (cell_alive) {
-        draw_pixel(row, col, 2);
+        terminal_draw_pixel(row, col, 2);
       } else {
-        draw_pixel(row, col, 1);
+        terminal_draw_pixel(row, col, 1);
       }
     }
   }
 }
 
-Command read_key() {
+Command terminal_read_command() {
   Command cmd;
+  // Ascii key mappings, i.e. 113 = 'q'
   switch (getch()) {
     case 113: cmd = CMD_QUIT; break;
     case 27: cmd = CMD_QUIT; break;

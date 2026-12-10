@@ -29,7 +29,7 @@ typedef struct {
 Game* init_game(int rows, int cols);
 void destroy_game(Game* game);
 
-void handle_input(Game* game, Command cmd);
-void update(Game* game);
+void game_apply_command(Game* game, Command cmd);
+void game_update(Game* game);
 
 #endif // GAME_H_

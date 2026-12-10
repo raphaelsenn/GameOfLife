@@ -10,12 +10,12 @@ void init_terminal();
 void destroy_terminal();
 
 // Drawing onto the terminal.
-void draw_pixel(int row, int col, int color);
-void draw_text(int row, int col, int color, char* text);
-void draw_game(Game* game);
+void terminal_draw_pixel(int row, int col, int color);
+void terminal_draw_text(int row, int col, int color, char* text);
+void terminal_draw_game(Game* game);
 
 // Reading keyboard input.
-Command read_key();
+Command terminal_read_command();
 
 // Some getters
 int terminal_rows();

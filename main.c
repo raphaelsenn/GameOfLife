@@ -6,11 +6,11 @@ int main() {
   Game* game = init_game(terminal_rows(), terminal_cols());
  
   while (game->is_running) {
-    handle_input(game, read_key()); 
+    game_apply_command(game, terminal_read_command()); 
     if (!game->is_paused) {
-      update(game);
+      game_update(game);
     }
-    draw_game(game);
+    terminal_draw_game(game);
   }
 
   destroy_terminal();
