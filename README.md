@@ -1,6 +1,6 @@
 # Game Of Life
 
-![gif](/assets/gameoflife.gif)
+<video src="assets/gameoflife.mp4" autoplay loop muted playsinline></video>
 
 #### Read more here: [https://en.wikipedia.org/wiki/ConwaysGameOfLife](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life)
 
@@ -54,12 +54,6 @@ clang -c ./src/grid.c
 clang -c ./src/terminal.c
 clang -c ./src/main.c
 clang -o main game.o grid.o terminal.o main.o -lncurses
-```
-
-### Run:
-
-```bash
-./main
 ```
 
 ### Commands in the Game
